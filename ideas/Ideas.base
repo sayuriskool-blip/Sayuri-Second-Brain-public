@@ -1,0 +1,48 @@
+filters:
+  and:
+    - file.inFolder("ideas/pages")
+properties:
+  note.level:
+    displayName: Level
+  note.description:
+    displayName: What it is
+  note.topic:
+    displayName: Topic
+  note.kind:
+    displayName: Kind
+views:
+  - type: table
+    name: List
+    groupBy:
+      property: note.level
+      direction: ASC
+    groupOrder:
+      - doing now
+      - next
+      - decided, for later
+      - look into it
+      - just an idea
+      - stupid
+      - completed
+    order:
+      - file.name
+      - level
+      - description
+      - topic
+      - kind
+  - type: kanban
+    name: Board
+    groupBy:
+      property: note.level
+      direction: ASC
+    groupOrder:
+      - stupid
+      - just an idea
+      - look into it
+      - decided, for later
+      - next
+      - doing now
+      - completed
+    order:
+      - file.name
+      - topic
